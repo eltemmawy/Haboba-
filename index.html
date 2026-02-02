@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Haboba ❤️</title>
+    <style>
+        /* CSS بتاعك المتظبط */
+        body { 
+            background-color: #ffdeeb; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: sans-serif; 
+            overflow: hidden; 
+        }
+
+        .container { text-align: center; width: 100%; }
+
+        #image { 
+            width: 250px; 
+            height: 250px; 
+            object-fit: cover; 
+            border-radius: 20px; 
+            transition: 0.5s; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #d63384; margin: 20px 0; font-size: 2rem; }
+
+        .buttons { 
+            position: relative; 
+            height: 100px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+        }
+
+        button { 
+            padding: 15px 35px; 
+            font-size: 1.2rem; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+            position: absolute; 
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; transform: translateX(-60px); z-index: 10; }
+
+        #noBtn { background-color: white; color: #333; transform: translateX(60px); transition: 0.1s; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="image" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJteGZ4ZzRreXp6eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZ25vcmVfbmFtZSZjdD1z/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
+
+        <h1 id="question">Haboba will you be my Valentine? ❤️</h1>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const image = document.getElementById('image');
+
+        // حركة هروب زرار No
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // لما يدوس Yes
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "YAY! I love you! ❤️";
+            // صورتك اللي بعتها
+            image.src = "https://i.postimg.cc/bw0m7MJN/Picsart-26-02-02-06-36-57-504.jpg";
+            noBtn.style.display = 'none';
+            yesBtn.style.left = '50%';
+            yesBtn.style.transform = 'translateX(-50%) scale(1.2)';
+        });
+    </script>
+</body>
+</html>
